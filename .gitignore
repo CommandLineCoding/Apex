@@ -1,3 +1,15 @@
-.zig-cache/
-zig-out/
-*.o
+# Rust
+/target/
+**/*.rs.bk
+
+# Profiling and coverage output
+*.profraw
+*.profdata
+/coverage/
+/lcov.info
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
