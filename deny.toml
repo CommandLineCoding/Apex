@@ -1,0 +1,22 @@
+# cargo-deny configuration. CI runs: cargo deny check advisories bans sources
+
+[graph]
+all-features = true
+
+[advisories]
+# Fail on known vulnerabilities. Add reviewed exceptions here with a reason:
+# ignore = [{ id = "RUSTSEC-0000-0000", reason = "not reachable from Apex" }]
+ignore = []
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Apex uses rustls. Keep OpenSSL out of the build.
+deny = [
+    { crate = "openssl", use-instead = "rustls" },
+    { crate = "openssl-sys", use-instead = "rustls" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
