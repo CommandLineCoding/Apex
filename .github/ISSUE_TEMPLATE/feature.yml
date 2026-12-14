@@ -1,0 +1,31 @@
+name: Feature
+description: A new capability or change in behaviour
+title: "feat(scope): "
+labels: ["type:feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Title format is `type(scope): imperative summary`. Replace `scope` with the crate or area, for example `core`, `cli`, `lsp`. See docs/standards.md.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What should be added, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: A checklist. The issue is done when every item is true.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Design thoughts, related issues, crates to consider. Optional.
